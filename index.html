@@ -54,28 +54,32 @@
 
 <p class="ask" lang="en">Can you give this little cookie its star?</p>
 
-<!-- Το ταψάκι που βγαίνει από την πόρτα και γίνεται η κάρτα -->
-<section id="tray" aria-live="polite" hidden>
-  <svg class="icing" aria-hidden="true"><path pathLength="1"/></svg>
-  <img class="cc c1" src="img/star.webp" alt="" aria-hidden="true">
-  <img class="cc c2" src="img/tree.webp" alt="" aria-hidden="true">
-  <img class="cc c3" src="img/canes.webp" alt="" aria-hidden="true">
-  <img class="cc c4" src="img/horse.webp" alt="" aria-hidden="true">
-  <div class="scroll">
-    <h1 class="title"></h1>
-    <div class="msg">
-      <p class="sal"></p>
-      <div class="letter"></div>
-      <p class="close"></p>
-      <p class="sig"></p>
+<!-- Το ταψάκι που βγαίνει από την πόρτα και γίνεται η (μακριά) κάρτα -->
+<div id="sheet">
+  <section id="tray" aria-live="polite" hidden>
+    <svg class="icing" aria-hidden="true"><path pathLength="1"/></svg>
+    <img class="cc c1" src="img/star.webp" alt="" aria-hidden="true">
+    <img class="cc c2" src="img/tree.webp" alt="" aria-hidden="true">
+    <img class="cc c3" src="img/canes.webp" alt="" aria-hidden="true">
+    <img class="cc c4" src="img/horse.webp" alt="" aria-hidden="true">
+    <div class="scroll clip">
+      <h1 class="title"></h1>
+      <div class="msg">
+        <p class="sal wl"></p>
+        <div class="letter"></div>
+        <p class="close wl"></p>
+        <p class="sig"></p>
+      </div>
+      <button class="replay" type="button">↺ Από την αρχή</button>
     </div>
-    <button class="replay" type="button">↺ Από την αρχή</button>
-    <div class="doura-sign"><img src="doura-sign.webp" alt="DOURA Invitations Atelier" width="76" height="86" loading="lazy" decoding="async"><a href="tel:+35796364460">+357 96364460</a></div>
-  </div>
-</section>
+  </section>
+  <div class="doura-sign"><img src="doura-sign.webp" alt="DOURA Invitations Atelier" width="76" height="86" loading="lazy" decoding="async"><a href="tel:+35796364460">+357 96364460</a></div>
+</div>
+<button class="cue" type="button" aria-label="Κυλήστε"><i></i></button>
 
 <div id="veil" aria-hidden="true"></div>
 <button id="sound" type="button" aria-label="Ήχος" aria-pressed="true">♪</button>
+<audio id="music" src="audio/music.m4a" preload="auto" loop></audio>
 
 <script src="app.js"></script>
 </body>
