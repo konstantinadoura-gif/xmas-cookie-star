@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Καλά Χριστούγεννα</title>
+<meta name="description" content="Χριστουγεννιάτικες ευχές">
+<meta name="theme-color" content="#f3d9bd">
+<meta property="og:title" content="Καλά Χριστούγεννα!">
+<meta property="og:description" content="Ανοίξτε την κάρτα με τις ευχές μου">
+<meta property="og:image" content="https://xmas-cookie-star.onrender.com/og-cookie.jpg">
+<link rel="icon" href="img/star.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400&family=Mynerve&family=Noto+Serif+Display:ital,wght@1,300;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="preload" href="img/cottage.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<style id="doura-sign-css">.doura-sign{display:block;text-align:center;padding:18px 12px 22px;clear:both;position:relative;z-index:2;pointer-events:auto}.doura-sign img{display:block;margin:0 auto;width:76px;max-width:26vw;height:auto}.doura-sign a{display:inline-block;margin-top:5px;font:400 11px/1.4 Georgia,"Times New Roman",serif;letter-spacing:.16em;color:#8f6a4c;text-decoration:none}</style>
+</head>
+<body>
+<div id="backdrop" aria-hidden="true"></div>
+
+<!-- Η σκηνή: όλα τα στρώματα σε ποσοστά της εικόνας 941×1672, ώστε να μένουν ευθυγραμμισμένα -->
+<div id="stage">
+  <img class="layer bg" src="img/cottage.webp" alt="Ένα σπιτάκι από μελόψωμο στο χιόνι, με δύο μπισκοτένια ανθρωπάκια δίπλα στην πόρτα">
+  <div class="spill" aria-hidden="true"></div>
+  <div class="doorway" aria-hidden="true"><img class="door" src="img/door.webp" alt=""></div>
+  <svg class="trim" viewBox="0 0 941 1672" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+    <g filter="url(#glow)"><path class="tl" pathLength="1" d="M318 1302 L318 1009 A151 151 0 0 1 469 856"/><path class="tr" pathLength="1" d="M620 1302 L620 1009 A151 151 0 0 0 469 856"/></g>
+    <path class="tl thin" pathLength="1" d="M318 1302 L318 1009 A151 151 0 0 1 469 856"/><path class="tr thin" pathLength="1" d="M620 1302 L620 1009 A151 151 0 0 0 469 856"/>
+  </svg>
+
+  <div class="ginger boy" aria-hidden="true">
+    <div class="shadow"></div>
+    <div class="part body"></div>
+    <div class="part head"><i class="lid l"></i><i class="lid r"></i></div>
+    <div class="part tail"></div>
+    <svg class="recess" viewBox="-50 -50 100 100"><defs><radialGradient id="hole" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#8e4a1d"/><stop offset="1" stop-color="#6a3313"/></radialGradient></defs>
+      <polygon points="0,-44 12,-15 42,-14 18,6 27,36 0,19 -27,36 -18,6 -42,-14 -12,-15" fill="url(#hole)" stroke="#fbf1de" stroke-width="5" stroke-linejoin="round"/></svg>
+    <img class="pinned" src="img/star.webp" alt="">
+  </div>
+  <div class="ginger girl" aria-hidden="true">
+    <div class="shadow"></div>
+    <div class="part body"></div>
+    <i class="lid l"></i><i class="lid r"></i>
+  </div>
+
+  <div class="saucer" aria-hidden="true"></div>
+  <button id="star" type="button" aria-label="Give the gingerbread cookie its star."><img src="img/star.webp" alt=""></button>
+</div>
+
+<canvas id="sugar" aria-hidden="true"></canvas>
+
+<p class="ask" lang="en">Can you give this little cookie its star?</p>
+
+<!-- Το ταψάκι που βγαίνει από την πόρτα και γίνεται η κάρτα -->
+<section id="tray" aria-live="polite" hidden>
+  <svg class="icing" aria-hidden="true"><path pathLength="1"/></svg>
+  <img class="cc c1" src="img/star.webp" alt="" aria-hidden="true">
+  <img class="cc c2" src="img/tree.webp" alt="" aria-hidden="true">
+  <img class="cc c3" src="img/canes.webp" alt="" aria-hidden="true">
+  <img class="cc c4" src="img/horse.webp" alt="" aria-hidden="true">
+  <div class="scroll">
+    <h1 class="title"></h1>
+    <div class="msg">
+      <p class="sal"></p>
+      <div class="letter"></div>
+      <p class="close"></p>
+      <p class="sig"></p>
+    </div>
+    <button class="replay" type="button">↺ Από την αρχή</button>
+    <div class="doura-sign"><img src="doura-sign.webp" alt="DOURA Invitations Atelier" width="76" height="86" loading="lazy" decoding="async"><a href="tel:+35796364460">+357 96364460</a></div>
+  </div>
+</section>
+
+<div id="veil" aria-hidden="true"></div>
+<button id="sound" type="button" aria-label="Ήχος" aria-pressed="true">♪</button>
+
+<script src="app.js"></script>
+</body>
+</html>
