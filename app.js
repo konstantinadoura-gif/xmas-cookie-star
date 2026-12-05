@@ -215,7 +215,12 @@ async function play() {
     /* 1.6–3.8  ανοιγοκλείνει τα μάτια, γέρνει το κεφάλι, χαιρετά· η φίλη του γυρίζει προς αυτόν */
     await wait(350, id); blink(boy);
     await wait(400, id); boy.classList.add('tilt'); girl.classList.add('turn');
-    await wait(650, id); boy.classList.add('wave'); boy.classList.remove('tilt');
+    await wait(650, id);
+    // αλλάζει στη φιγούρα που χαιρετά μόνο όταν η εικόνα είναι έτοιμη (αλλιώς χανόταν στο κινητό)
+    await Promise.race([waveReady, new Promise(r => setTimeout(r, 1500))]);
+    if (id !== runId) return;
+    boy.classList.toggle('no-swap', !waveImg.complete || !waveImg.naturalWidth);
+    boy.classList.add('wave'); boy.classList.remove('tilt');
     await wait(550, id); blink(girl);
 
     /* 3.8–6.4  η κάμερα πλησιάζει, η κορδέλα φωτίζεται, η πόρτα ανοίγει αργά */
@@ -302,7 +307,7 @@ async function replay() {
   music.pause(); music.currentTime = 0;
   document.body.classList.add('no-anim');
   stage.classList.remove('lit', 'opened', 'push');
-  boy.classList.remove('starred', 'tilt', 'wave', 'blink');
+  boy.classList.remove('starred', 'tilt', 'wave', 'blink', 'no-swap');
   girl.classList.remove('turn', 'blink');
   const img = $('img', starBtn);
   img.getAnimations().forEach(a => a.cancel());
@@ -322,6 +327,10 @@ async function replay() {
 }
 
 /* ---------------- ξεκίνημα ---------------- */
+// η φιγούρα που χαιρετά φορτώνεται από την αρχή και μένει στη μνήμη
+const waveImg = new Image();
+waveImg.src = 'img/boy-wave.webp';
+const waveReady = (waveImg.decode ? waveImg.decode() : new Promise(r => (waveImg.onload = r))).catch(() => {});
 applyTexts();
 startSugar();
 starBtn.addEventListener('click', play);

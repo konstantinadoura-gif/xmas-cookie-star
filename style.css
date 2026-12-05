@@ -70,7 +70,7 @@ button { font: inherit; }
 /* ---------------- μπισκοτένια ανθρωπάκια ---------------- */
 .ginger { position: absolute; transform-origin: 50% 100%; }
 .boy  { left: 10.63%; top: 64.11%; width: 23.38%; aspect-ratio: 340 / 463; --img: url(img/boy.webp); }
-.boy.wave { --img: url(img/boy-wave.webp); }
+.boy.wave:not(.no-swap) { --img: url(img/boy-wave.webp); }
 .girl { left: 67.06%; top: 63.64%; width: 20.19%; aspect-ratio: 310 / 502; --img: url(img/girl.webp); }
 .part { position: absolute; inset: 0; background: var(--img) center / 100% 100% no-repeat; }
 .shadow {
